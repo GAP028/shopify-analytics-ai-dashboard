@@ -1,0 +1,94 @@
+/* Nocturne — dashboard intrigue (lisible, pas caricatural) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #e9ecf6;
+  background-color: #05060d;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.perf-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: clamp(248px, 22vw, 288px) minmax(0, 1fr);
+  font-family: inherit;
+  color: #e9ecf6;
+  background-color: #070815;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -30%, rgba(91, 33, 182, 0.45), transparent 55%),
+    radial-gradient(circle at 92% 12%, rgba(34, 211, 238, 0.1), transparent 42%),
+    radial-gradient(circle at 8% 70%, rgba(167, 139, 250, 0.12), transparent 45%),
+    linear-gradient(175deg, #060712 0%, #0c1024 52%, #080b18 100%);
+}
+
+.perf-sidebar-shell {
+  border-right: 1px solid rgba(167, 139, 250, 0.12);
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Points discrets façon constellation (léger, pas jouet) */
+.perf-shell > main::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  left: min(292px, clamp(248px, 22vw, 288px));
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.58) 0, transparent 1.2px),
+    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.45) 0, transparent 1px),
+    radial-gradient(circle at 61% 28%, rgba(255, 255, 255, 0.35) 0, transparent 1px),
+    radial-gradient(circle at 43% 64%, rgba(255, 255, 255, 0.32) 0, transparent 1px),
+    radial-gradient(circle at 88% 62%, rgba(255, 255, 255, 0.5) 0, transparent 1.2px),
+    radial-gradient(circle at 12% 48%, rgba(255, 255, 255, 0.28) 0, transparent 1px);
+  z-index: 0;
+}
+
+.perf-shell > main {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes perf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.perf-spin {
+  animation: perf-spin 900ms linear infinite;
+}
+
+.perf-shell aside button {
+  font-family: inherit;
+}
+
+@media (max-width: 900px) {
+  .perf-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .perf-sidebar-shell {
+    border-right: none;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.12);
+  }
+
+  .perf-shell > main::before {
+    left: 0;
+  }
+}
